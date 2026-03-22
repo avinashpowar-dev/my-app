@@ -1,43 +1,106 @@
-# Getting Started with Create React App
+# React + OpenAPI Project
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern React application with integrated OpenAPI-based API client, built with Create React App and Express.js backend server.
+
+## Project Overview
+
+This project demonstrates a full-stack React application with type-safe API integration using OpenAPI schemas.
+
+### Technologies Used
+
+**Frontend:**
+- React 19.2.4 - UI library
+- Create React App - Build tooling and development environment
+- TanStack React Query - Data fetching and state management
+- OpenAPI-TypeScript - Type generation from OpenAPI schemas
+- OpenAPI-React-Query - React Query integration with OpenAPI
+- React Testing Library - Component testing
+
+**Backend:**
+- Express.js 5.2.1 - Server framework
+- CORS - Cross-origin resource sharing
+
+**Tools:**
+- TypeScript - Type safety
+- OpenAPI schema - API definition (my-schema.yaml)
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v14 or higher)
+- npm or yarn
+
+### Installation
+
+1. Clone or navigate to the project directory
+2. Install dependencies:
+```bash
+npm install
+```
+
+## Running the Application
+
+### Step 1: Start the Backend API Server
+
+In one terminal window, run:
+```bash
+node server.js
+```
+
+The API server will start on `http://localhost:3001`
+
+### Step 2: Start the React Development Server
+
+In another terminal window, run:
+```bash
+npm start
+```
+
+The React application will automatically open in your browser at `http://localhost:3000`
+
+The page will reload when you make changes, and you'll see any lint errors in the console.
+
+### Step 3: Generate API Types (Optional)
+
+If you update the OpenAPI schema, regenerate TypeScript types:
+```bash
+npm run generate:api
+```
+
+This command reads `my-schema.yaml` and generates type definitions in `src/lib/api/schema.d.ts`
 
 ## Available Scripts
 
-In the project directory, you can run:
-
 ### `npm start`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Runs the app in development mode.\
+Open [http://localhost:3000](http://localhost:3000) to view it in your browser.\
+The page reloads on changes and displays lint errors in the console.
 
 ### `npm test`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Launches the test runner in interactive watch mode.\
+See the [testing documentation](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
 
 ### `npm run build`
 
 Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Correctly bundles React in production mode and optimizes the build for best performance.\
+The build is minified with hashes in filenames and is ready to be deployed.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+See the [deployment guide](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### `npm run generate:api`
+
+Generates TypeScript type definitions from the OpenAPI schema (`my-schema.yaml`).\
+Output file: `src/lib/api/schema.d.ts`
 
 ### `npm run eject`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+**⚠️ Note: this is a one-way operation. Once you `eject`, you can't go back!**
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+This command removes the Create React App dependency and ejects all configuration files and dependencies so you have full control. Use only if you need custom webpack, Babel, or ESLint configuration.
 
 ## Learn More
 
